@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriBox — Fresh Meal Kits, Delhi NCR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--forest:#1a3a2a;--forest-mid:#2d5e40;--moss:#4a7c5f;--sage:#8aad96;--cream:#f5f0e8;--warm-white:#fdf9f3;--terra:#c4622d;--gold:#c9a84c;--charcoal:#1e1e1e;--mid:#5a5a5a;--light-border:rgba(26,58,42,0.15)}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--charcoal);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(253,249,243,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--light-border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--forest)}
+.nav-logo span{color:var(--terra)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--forest)}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.nav-ai{background:var(--forest);color:var(--cream);border:none;padding:.6rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border-radius:20px;transition:background .2s}
+.nav-ai:hover{background:var(--forest-mid)}
+.nav-cta{background:var(--terra);color:white;border:none;padding:.65rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s}
+.nav-cta:hover{background:#d97540}
+/* WHATSAPP */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:300;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;animation:wap 2.5s infinite;transition:transform .2s}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:28px;height:28px;fill:white}
+@keyframes wap{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,.7)}}
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:80px;background:var(--forest);overflow:hidden}
+.hero-left{padding:7rem 5rem 6rem;display:flex;flex-direction:column;justify-content:center}
+.hero-tag{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem}
+.hero-tag::before{content:'';display:block;width:40px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,5.5vw,5.5rem);font-weight:400;line-height:1.05;color:var(--cream);margin-bottom:2rem}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero-sub{font-size:1rem;color:rgba(245,240,232,.65);line-height:1.7;max-width:400px;margin-bottom:3rem}
+.hero-actions{display:flex;gap:1rem;align-items:center}
+.btn-p{background:var(--terra);color:white;padding:1rem 2.2rem;border:none;font-family:'DM Sans',sans-serif;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+.btn-p:hover{background:#d97540;transform:translateY(-1px)}
+.btn-g{background:transparent;color:var(--cream);padding:1rem 2rem;border:1px solid rgba(245,240,232,.3);font-family:'DM Sans',sans-serif;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;text-decoration:none;display:inline-block;transition:border-color .2s}
+.btn-g:hover{border-color:var(--cream)}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(245,240,232,.15)}
+.sn{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--cream)}
+.sl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,240,232,.5);margin-top:.2rem}
+.hero-right{display:grid;grid-template-columns:1fr 1fr}
+.hic{position:relative;overflow:hidden;min-height:280px}
+.hic img{width:100%;height:100%;object-fit:cover;filter:brightness(.65) saturate(1.2);transition:transform .6s}
+.hic:hover img{transform:scale(1.04)}
+.hic .lbl{position:absolute;bottom:1.2rem;left:1.2rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);background:rgba(0,0,0,.4);padding:.3rem .7rem;border-radius:2px}
+/* SECTIONS */
+section{padding:7rem 4rem}
+.stag{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:1rem}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:400;line-height:1.15;color:var(--forest)}
+.stitle em{font-style:italic;color:var(--moss)}
+/* KITS */
+.kits-s{background:var(--cream)}
+.kits-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem}
+.kits-hd p{max-width:320px;color:var(--mid);line-height:1.7;font-size:.9rem}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.kcard{background:var(--warm-white);border-radius:4px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.kcard:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(26,58,42,.12)}
+.kimg{height:230px;position:relative;overflow:hidden;background:#e5ddd2}
+.kimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.kcard:hover .kimg img{transform:scale(1.05)}
+/* image fallback gradient */
+.kimg::after{content:attr(data-name);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.5rem;opacity:0;pointer-events:none}
+.kbadge{position:absolute;top:1rem;right:1rem;color:white;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;border-radius:20px;backdrop-filter:blur(4px)}
+.bg-g{background:rgba(26,58,42,.8)}.bg-t{background:rgba(196,98,45,.85)}.bg-d{background:rgba(0,0,0,.55)}.bg-go{background:rgba(100,75,10,.8)}
+.kbody{padding:1.5rem 1.8rem 2rem}
+.kcal{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--moss);letter-spacing:.08em;margin-bottom:.4rem}
+.kname{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--forest);margin-bottom:.5rem}
+.kdesc{font-size:.82rem;color:var(--mid);line-height:1.6;margin-bottom:1.2rem}
+.kfooter{display:flex;justify-content:space-between;align-items:center}
+.kprice{font-size:1.1rem;font-weight:500;color:var(--forest)}
+.kprice span{font-size:.72rem;color:var(--mid);font-weight:400}
+.kadd{background:var(--forest);color:white;border:none;padding:.5rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s}
+.kadd:hover{background:var(--forest-mid)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tag{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;background:rgba(74,124,95,.1);color:var(--moss);padding:.2rem .6rem;border-radius:20px;border:1px solid rgba(74,124,95,.2)}
+.sm-wrap{text-align:center;margin-top:3rem}
+.btn-ol{background:transparent;color:var(--forest);border:1.5px solid var(--forest);padding:.9rem 2.5rem;font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+.btn-ol:hover{background:var(--forest);color:var(--cream)}
+#extra-k{display:none}
+#extra-k.open{display:contents}
+/* PLANNER */
+.plan-s{background:var(--warm-white)}
+.plan-lay{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start;margin-top:4rem}
+.pdays{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;margin-bottom:1.5rem}
+.dhd{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);text-align:center;padding-bottom:.5rem;border-bottom:1px solid var(--light-border)}
+.slot{min-height:90px;background:var(--cream);border-radius:4px;border:1.5px dashed rgba(26,58,42,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;cursor:pointer;transition:all .2s;font-size:.65rem;color:rgba(26,58,42,.35);text-align:center;padding:.5rem;user-select:none}
+.slot:hover{border-color:var(--moss);background:rgba(138,173,150,.12);color:var(--moss)}
+.slot.on{border-style:solid;border-color:var(--sage);background:rgba(26,58,42,.04)}
+.slot.on .si{font-size:1.6rem;line-height:1}
+.slot.on .sn2{font-size:.62rem;color:var(--moss);font-weight:500}
+.slot.on .sh{font-size:.55rem;color:rgba(26,58,42,.3)}
+.prows{display:flex;flex-direction:column;gap:.5rem}
+.prow{display:flex;gap:.5rem;align-items:flex-start}
+.prl{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);width:58px;flex-shrink:0;padding-top:.8rem}
+.prslots{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;flex:1}
+.psum{margin-top:2rem;padding:1.5rem 2rem;background:var(--forest);border-radius:4px;display:flex;justify-content:space-between;align-items:center}
+.psn{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--cream)}
+.psl{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,240,232,.5);margin-top:.2rem}
+.pcta{background:var(--terra);color:white;border:none;padding:.8rem 1.8rem;font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+/* HOW IT WORKS */
+.hiw-s{background:var(--cream)}
+.hiw-g{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4rem;border:1px solid var(--light-border)}
+.hstep{padding:3rem 2rem;border-right:1px solid var(--light-border)}
+.hstep:last-child{border-right:none}
+.hnum{font-family:'Cormorant Garamond',serif;font-size:4rem;color:rgba(26,58,42,.08);line-height:1;margin-bottom:1.5rem}
+.hico{font-size:2rem;margin-bottom:1rem}
+.htitle{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--forest);margin-bottom:.8rem}
+.hdesc{font-size:.82rem;color:var(--mid);line-height:1.7}
+/* DELIVERY */
+.del-s{background:var(--forest);padding:7rem 4rem}
+.del-lay{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.dtag{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.dtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:400;line-height:1.15;color:var(--cream)}
+.dtitle em{font-style:italic;color:var(--sage)}
+.dsub{color:rgba(245,240,232,.6);line-height:1.7;margin-top:1.2rem;font-size:.9rem}
+.zones{margin-top:2.5rem;display:flex;flex-direction:column}
+.zrow{display:flex;align-items:center;gap:1.5rem;padding:1rem 0;border-bottom:1px solid rgba(245,240,232,.1)}
+.zdot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.zdot.live{background:#5ad97a}
+.zname{color:var(--cream);font-size:.88rem;flex:1}
+.ztime{font-family:'DM Mono',monospace;font-size:.7rem;color:rgba(245,240,232,.5)}
+.zbadge{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .6rem;border-radius:20px;border:1px solid}
+.zbadge.live{background:rgba(90,217,122,.15);color:#5ad97a;border-color:rgba(90,217,122,.3)}
+.zbadge.soon{background:rgba(201,168,76,.15);color:var(--gold);border-color:rgba(201,168,76,.3)}
+.map-art{background:rgba(255,255,255,.05);border-radius:8px;padding:2rem;border:1px solid rgba(245,240,232,.1);min-height:380px}
+.dstats{margin-top:1.5rem;padding:1.5rem;border:1px solid rgba(245,240,232,.1);border-radius:4px;display:flex;gap:0}
+.dstat{flex:1;text-align:center}
+.dstat+.dstat{border-left:1px solid rgba(245,240,232,.1)}
+.dsn{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--cream)}
+.dsl{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,240,232,.4);margin-top:.2rem}
+/* PLANS */
+.plans-s{background:var(--warm-white)}
+.plans-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.plcard{border:1px solid var(--light-border);border-radius:4px;padding:2.5rem 2rem;position:relative;transition:transform .3s}
+.plcard:hover{transform:translateY(-4px)}
+.plcard.feat{background:var(--forest);border-color:transparent}
+.fbadge{position:absolute;top:1.5rem;right:1.5rem;background:var(--gold);color:var(--charcoal);font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:20px}
+.plname{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--forest);margin-bottom:.3rem}
+.feat .plname,.feat .plprice{color:var(--cream)!important}
+.feat .plprice sub{color:rgba(245,240,232,.5)!important}
+.pldesc{font-size:.8rem;color:var(--mid);margin-bottom:1.5rem}
+.feat .pldesc{color:rgba(245,240,232,.6)}
+.plprice{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--forest);line-height:1}
+.plprice sup{font-size:1.2rem;vertical-align:super}
+.plprice sub{font-size:.9rem;color:var(--mid)}
+.plfeats{margin:2rem 0;display:flex;flex-direction:column;gap:.7rem}
+.plfeat{font-size:.82rem;color:var(--charcoal);display:flex;gap:.6rem;align-items:flex-start}
+.feat .plfeat{color:rgba(245,240,232,.7)}
+.plfeat::before{content:'✓';color:var(--moss);font-weight:500;flex-shrink:0}
+.feat .plfeat::before{color:var(--sage)}
+.plbtn{width:100%;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+.plbtn-ol{background:transparent;color:var(--forest);border:1.5px solid var(--forest)}
+.plbtn-ol:hover{background:var(--forest);color:white}
+.plbtn-sol{background:var(--terra);color:white;border:none}
+.plbtn-sol:hover{background:#d97540}
+/* TESTIMONIALS */
+.tsti-s{background:var(--cream)}
+.tsti-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.tcard{background:var(--warm-white);padding:2rem 2rem 2.5rem;border-radius:4px;border:1px solid var(--light-border)}
+.stars{color:var(--gold);font-size:.75rem;margin-bottom:1rem}
+.tq{font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.6;color:var(--forest);font-style:italic;margin-bottom:1.5rem}
+.tau{display:flex;align-items:center;gap:.8rem}
+.tav{width:40px;height:40px;border-radius:50%;background:var(--forest-mid);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:500}
+.tname{font-size:.85rem;font-weight:500;color:var(--forest)}
+.tloc{font-size:.72rem;color:var(--mid)}
+/* FOOTER */
+footer{background:var(--charcoal);padding:5rem 4rem 3rem;color:rgba(255,255,255,.6)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.fc h4{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.2rem}
+.fc a{display:block;color:rgba(255,255,255,.55);text-decoration:none;font-size:.85rem;margin-bottom:.6rem;transition:color .2s}
+.fc a:hover{color:var(--cream)}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;font-size:.75rem}
+.fbot a{color:rgba(255,255,255,.4);text-decoration:none}
+/* ANIMATIONS */
+.ani{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.ani.v{opacity:1;transform:translateY(0)}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:fu .8s ease forwards;opacity:0}
+.hero-left>*:nth-child(1){animation-delay:.1s}
+.hero-left>*:nth-child(2){animation-delay:.25s}
+.hero-left>*:nth-child(3){animation-delay:.4s}
+.hero-left>*:nth-child(4){animation-delay:.55s}
+.hero-left>*:nth-child(5){animation-delay:.7s}
+/* MODAL */
+.moverlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+.moverlay.open{display:flex}
+.mbox{background:var(--warm-white);border-radius:8px;padding:2.5rem;max-width:480px;width:90%;position:relative;max-height:90vh;overflow-y:auto}
+.mclose{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--mid)}
+.mtitle{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--forest);margin-bottom:.5rem}
+.msub{font-size:.85rem;color:var(--mid);margin-bottom:1.5rem}
+.fg2{margin-bottom:1rem}
+.fg2 label{font-size:.75rem;color:var(--mid);display:block;margin-bottom:.3rem}
+.fg2 input,.fg2 select{width:100%;padding:.7rem 1rem;border:1px solid var(--light-border);border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.85rem;background:white;color:var(--charcoal);outline:none;transition:border-color .2s}
+.fg2 input:focus,.fg2 select:focus{border-color:var(--moss)}
+/* AI PANEL */
+.ai-fab{position:fixed;bottom:6.5rem;right:2rem;z-index:350;background:var(--forest);color:var(--cream);border:none;padding:.7rem 1.4rem;border-radius:24px;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 20px rgba(26,58,42,.35);transition:all .2s}
+.ai-fab:hover{background:var(--forest-mid);transform:translateY(-2px)}
+.ai-panel{position:fixed;bottom:2rem;right:6.5rem;z-index:400;width:360px;background:white;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.18);border:1px solid var(--light-border);display:none;flex-direction:column;max-height:520px}
+.ai-panel.open{display:flex}
+.ai-hd{background:var(--forest);padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;border-radius:12px 12px 0 0}
+.ai-hd-l{display:flex;align-items:center;gap:.7rem}
+.ai-av{width:34px;height:34px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.ai-htitle{color:var(--cream);font-size:.88rem;font-weight:500}
+.ai-hsub{color:var(--sage);font-size:.7rem}
+.ai-x{background:none;border:none;color:var(--sage);cursor:pointer;font-size:1.1rem;padding:.2rem;line-height:1}
+.ai-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;min-height:200px}
+.amsg{max-width:86%;font-size:.82rem;line-height:1.6;padding:.65rem .9rem;border-radius:10px}
+.amsg.bot{background:var(--cream);color:var(--charcoal);align-self:flex-start;border-bottom-left-radius:2px}
+.amsg.usr{background:var(--forest);color:var(--cream);align-self:flex-end;border-bottom-right-radius:2px}
+.amsg.typ{background:var(--cream);align-self:flex-start;display:flex;gap:.3rem;align-items:center;padding:.8rem 1rem}
+.td{width:7px;height:7px;background:var(--moss);border-radius:50%;animation:tb .9s infinite}
+.td:nth-child(2){animation-delay:.2s}
+.td:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.ai-sugg{padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem;border-top:1px solid var(--light-border)}
+.asugg{font-size:.72rem;background:rgba(74,124,95,.08);color:var(--moss);border:1px solid rgba(74,124,95,.2);padding:.3rem .7rem;border-radius:20px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.asugg:hover{background:var(--moss);color:white}
+.ai-inp-row{display:flex;gap:.5rem;padding:.8rem 1rem;border-top:1px solid var(--light-border)}
+.ai-inp{flex:1;border:1px solid var(--light-border);border-radius:20px;padding:.5rem 1rem;font-family:'DM Sans',sans-serif;font-size:.82rem;outline:none;transition:border-color .2s}
+.ai-inp:focus{border-color:var(--moss)}
+.ai-send{background:var(--forest);color:white;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ai-send svg{width:15px;height:15px;fill:white}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP -->
+<a class="wa" href="https://wa.me/919999999999?text=Hi%20NutriBox!%20I%20want%20to%20order%20a%20meal%20kit." target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- AI FAB -->
+<button class="ai-fab" id="ai-fab" onclick="toggleAI()">✦ AI Meal Advisor</button>
+
+<!-- AI PANEL -->
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-hd">
+    <div class="ai-hd-l">
+      <div class="ai-av">✦</div>
+      <div><div class="ai-htitle">NutriBox AI Advisor</div><div class="ai-hsub">Powered by Claude · Online</div></div>
+    </div>
+    <button class="ai-x" onclick="toggleAI()">✕</button>
+  </div>
+  <div class="ai-msgs" id="ai-msgs">
+    <div class="amsg bot">Namaste! 🙏 I'm your personal NutriBox meal advisor. Tell me your health goal — weight loss, muscle gain, or gut health — and I'll suggest the perfect meal plan for you in Delhi NCR!</div>
+  </div>
+  <div class="ai-sugg" id="ai-sugg">
+    <span class="asugg" onclick="askAI(this.textContent)">I want to lose weight</span>
+    <span class="asugg" onclick="askAI(this.textContent)">High protein meals</span>
+    <span class="asugg" onclick="askAI(this.textContent)">I'm vegetarian</span>
+    <span class="asugg" onclick="askAI(this.textContent)">Meals for diabetics</span>
+  </div>
+  <div class="ai-inp-row">
+    <input class="ai-inp" id="ai-inp" placeholder="Ask me anything about meals..." onkeydown="if(event.key==='Enter')sendAI()">
+    <button class="ai-send" onclick="sendAI()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nutri<span>Box</span></div>
+  <ul class="nav-links">
+    <li><a href="#kits">Meal Kits</a></li>
+    <li><a href="#planner">Planner</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#plans">Plans</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-ai" onclick="toggleAI()">✦ AI Advisor</button>
+    <button class="nav-cta" onclick="openModal()">Order Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Fresh from farm to your door · Delhi NCR</div>
+    <h1>Eat <em>fresh</em>,<br>live well,<br>every week.</h1>
+    <p class="hero-sub">Restaurant-quality, nutritionist-designed meal kits delivered to your door. Cook bold, healthy meals in under 30 minutes.</p>
+    <div class="hero-actions">
+      <button class="btn-p" onclick="openModal()">Start Your First Box</button>
+      <a href="#kits" class="btn-g">Explore Kits</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="sn">40+</div><div class="sl">Recipes weekly</div></div>
+      <div><div class="sn">12</div><div class="sl">Delhi NCR zones</div></div>
+      <div><div class="sn">98%</div><div class="sl">On-time delivery</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hic"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Healthy grain bowl"><span class="lbl">High Protein</span></div>
+    <div class="hic"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Indian food"><span class="lbl">Indian Wellness</span></div>
+    <div class="hic"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Salad bowl"><span class="lbl">Low-Carb</span></div>
+    <div class="hic"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Healthy breakfast"><span class="lbl">Gut Health</span></div>
+  </div>
+</section>
+
+<!-- KITS -->
+<section class="kits-s" id="kits">
+  <div class="kits-hd ani">
+    <div><div class="stag">This Week's Menu</div><h2 class="stitle">Chef-crafted kits<br>for <em>every goal</em></h2></div>
+    <p>All ingredients sourced locally from Haryana farms, delivered fresh every Monday & Thursday.</p>
+  </div>
+  <div class="kgrid">
+
+    <!-- 1 Power Green Bowl: colorful grain salad bowl -->
+    <div class="kcard ani">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&q=80" alt="Power Green Bowl with quinoa and chickpeas"><span class="kbadge bg-g">Bestseller</span></div>
+      <div class="kbody"><div class="kcal">420 kcal · 35g protein</div><div class="kname">Power Green Bowl</div><div class="tags"><span class="tag">High Protein</span><span class="tag">Vegan</span><span class="tag">Gluten-Free</span></div><div class="kdesc">Quinoa, roasted chickpeas, kale, avocado & tahini dressing. A full nutrition reset in a bowl.</div><div class="kfooter"><div class="kprice">₹349 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 2 Turmeric Daal Shakti: Indian dal rice plate -->
+    <div class="kcard ani" style="transition-delay:.1s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=700&q=80" alt="Turmeric dal Indian food"><span class="kbadge bg-t">Indian Wellness</span></div>
+      <div class="kbody"><div class="kcal">510 kcal · 28g protein</div><div class="kname">Turmeric Daal Shakti</div><div class="tags"><span class="tag">Gut Health</span><span class="tag">Anti-Inflammatory</span></div><div class="kdesc">Masoor daal with activated turmeric, ghee-tempered cumin, and millet roti. Ancient wisdom, modern macros.</div><div class="kfooter"><div class="kprice">₹299 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 3 Baked Rawas Tikka: grilled fish fillet -->
+    <div class="kcard ani" style="transition-delay:.2s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=700&q=80" alt="Baked fish fillet tikka"><span class="kbadge bg-go">Omega Boost</span></div>
+      <div class="kbody"><div class="kcal">380 kcal · 42g protein</div><div class="kname">Baked Rawas Tikka</div><div class="tags"><span class="tag">Low-Carb</span><span class="tag">Keto-Friendly</span></div><div class="kdesc">Marinated Indian salmon with herb yogurt, baked sweet potato & micro-greens. 15 minutes, 0 fuss.</div><div class="kfooter"><div class="kprice">₹449 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 4 Sprouted Mung Wrap: fresh veggie wrap/roll -->
+    <div class="kcard ani">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=700&q=80" alt="Fresh healthy food wrap"><span class="kbadge bg-g">Detox</span></div>
+      <div class="kbody"><div class="kcal">290 kcal · 18g protein</div><div class="kname">Sprouted Mung Wrap</div><div class="tags"><span class="tag">Detox</span><span class="tag">Vegan</span></div><div class="kdesc">Whole-wheat wrap with sprouted mung, cucumber, mint chutney & pomegranate seeds. Light & satisfying.</div><div class="kfooter"><div class="kprice">₹279 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 5 Paneer Hariyali Stew: paneer in green spinach gravy -->
+    <div class="kcard ani" style="transition-delay:.1s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700&q=80" alt="Paneer in spinach green gravy"><span class="kbadge bg-d">New</span></div>
+      <div class="kbody"><div class="kcal">460 kcal · 32g protein</div><div class="kname">Paneer Hariyali Stew</div><div class="tags"><span class="tag">Vegetarian</span><span class="tag">Comfort Food</span></div><div class="kdesc">Spinach-based stew with chunky paneer, kasuri methi, and brown rice. Guilt-free comfort in a pot.</div><div class="kfooter"><div class="kprice">₹329 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 6 Moringa Soup: bowl of hot soup -->
+    <div class="kcard ani" style="transition-delay:.2s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=80" alt="Healthy moringa tomato soup bowl"><span class="kbadge bg-d">Immunity</span></div>
+      <div class="kbody"><div class="kcal">350 kcal · 22g protein</div><div class="kname">Moringa Soup & Ragi Crisps</div><div class="tags"><span class="tag">Immunity</span><span class="tag">Low Cal</span></div><div class="kdesc">Moringa & tomato bisque with hand-baked ragi crisps and a probiotic buttermilk shot. Superfoods, simplified.</div><div class="kfooter"><div class="kprice">₹319 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <div id="extra-k">
+
+    <!-- 7 Rajma Brown Rice Bowl: kidney beans with rice -->
+    <div class="kcard ani">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=700&q=80" alt="Rajma kidney beans rice bowl"><span class="kbadge bg-t">Delhi Classic</span></div>
+      <div class="kbody"><div class="kcal">490 kcal · 24g protein</div><div class="kname">Rajma Brown Rice Bowl</div><div class="tags"><span class="tag">High Fibre</span><span class="tag">Vegan</span></div><div class="kdesc">Delhi's most loved comfort food — slow-cooked kidney beans with jeera brown rice, onion salad & lime.</div><div class="kfooter"><div class="kprice">₹269 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 8 Tandoori Chicken Salad: grilled chicken strips on greens -->
+    <div class="kcard ani" style="transition-delay:.1s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=700&q=80" alt="Grilled tandoori chicken salad"><span class="kbadge bg-g">High Protein</span></div>
+      <div class="kbody"><div class="kcal">410 kcal · 48g protein</div><div class="kname">Tandoori Chicken Salad</div><div class="tags"><span class="tag">High Protein</span><span class="tag">Keto</span></div><div class="kdesc">Char-grilled tandoori chicken strips over romaine, cherry tomatoes, cucumber & hung-curd dressing.</div><div class="kfooter"><div class="kprice">₹399 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 9 Moong Dal Chilla: Indian savory lentil pancakes/crepes -->
+    <div class="kcard ani" style="transition-delay:.2s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=700&q=80" alt="Moong dal chilla lentil pancakes"><span class="kbadge bg-d">Breakfast</span></div>
+      <div class="kbody"><div class="kcal">310 kcal · 20g protein</div><div class="kname">Moong Dal Chilla Box</div><div class="tags"><span class="tag">Breakfast</span><span class="tag">Gluten-Free</span><span class="tag">Vegan</span></div><div class="kdesc">Crispy moong dal crepes with paneer stuffing, green chutney & a jar of overnight oats. Power-packed morning sorted.</div><div class="kfooter"><div class="kprice">₹249 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 10 Quinoa Khichdi: warm grain bowl comfort food -->
+    <div class="kcard ani">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=700&q=80" alt="Quinoa khichdi comfort grain bowl"><span class="kbadge bg-go">Sattvic</span></div>
+      <div class="kbody"><div class="kcal">390 kcal · 19g protein</div><div class="kname">Quinoa Khichdi & Kadhi</div><div class="tags"><span class="tag">Sattvic</span><span class="tag">Gut Health</span></div><div class="kdesc">Comfort khichdi reimagined — quinoa & moong dal, finished with ghee tadka, served with probiotic kadhi.</div><div class="kfooter"><div class="kprice">₹289 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 11 Palak Chicken & Millet Roti: spinach chicken curry -->
+    <div class="kcard ani" style="transition-delay:.1s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700&q=80" alt="Spinach palak chicken curry"><span class="kbadge bg-t">NCR Favourite</span></div>
+      <div class="kbody"><div class="kcal">430 kcal · 38g protein</div><div class="kname">Palak Chicken & Millet Roti</div><div class="tags"><span class="tag">High Protein</span><span class="tag">Iron-Rich</span></div><div class="kdesc">Tender chicken in a vibrant spinach gravy, iron-rich and nourishing. Served with jowar-bajra roti.</div><div class="kfooter"><div class="kprice">₹379 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    <!-- 12 Masala Oats & Egg Bowl: savory oats bowl with egg -->
+    <div class="kcard ani" style="transition-delay:.2s">
+      <div class="kimg"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=700&q=80" alt="Masala oats poached egg breakfast bowl"><span class="kbadge bg-g">Weight Loss</span></div>
+      <div class="kbody"><div class="kcal">260 kcal · 14g protein</div><div class="kname">Masala Oats & Egg Bowl</div><div class="tags"><span class="tag">Weight Loss</span><span class="tag">Low-Carb</span></div><div class="kdesc">Savoury oats with jeera, veggies & a perfectly poached egg. Under 300 calories, over 14g protein.</div><div class="kfooter"><div class="kprice">₹229 <span>/ serving</span></div><button class="kadd">Add to Plan</button></div></div>
+    </div>
+
+    </div><!-- /extra-k -->
+  </div><!-- /kgrid -->
+  <div class="sm-wrap"><button class="btn-ol" id="smb" onclick="toggleMore()">Show 6 More Kits ↓</button></div>
+</section>
+
+<!-- PLANNER -->
+<section class="plan-s" id="planner">
+  <div class="plan-lay">
+    <div class="ani">
+      <div class="stag">Weekly Meal Planner</div>
+      <h2 class="stitle">Plan your<br>whole week<br><em>in minutes</em></h2>
+      <p style="color:var(--mid);line-height:1.75;margin-top:1.2rem;font-size:.9rem">Click any empty slot to add a meal. Click a filled slot to remove it. Macros update live automatically.</p>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.8rem">
+        <div style="display:flex;gap:.8rem;align-items:center;font-size:.8rem;color:var(--mid)"><span style="width:12px;height:12px;background:var(--moss);border-radius:50%;flex-shrink:0"></span>Nutritionist-balanced macros</div>
+        <div style="display:flex;gap:.8rem;align-items:center;font-size:.8rem;color:var(--mid)"><span style="width:12px;height:12px;background:var(--gold);border-radius:50%;flex-shrink:0"></span>Auto-adjusts to your health goal</div>
+        <div style="display:flex;gap:.8rem;align-items:center;font-size:.8rem;color:var(--mid)"><span style="width:12px;height:12px;background:var(--terra);border-radius:50%;flex-shrink:0"></span>Zero food waste — exact portions</div>
+      </div>
+    </div>
+    <div class="ani" style="transition-delay:.15s">
+      <div class="pdays"><div class="dhd">Mon</div><div class="dhd">Tue</div><div class="dhd">Wed</div><div class="dhd">Thu</div><div class="dhd">Fri</div><div class="dhd">Sat</div><div class="dhd">Sun</div></div>
+      <div class="prows">
+        <div class="prow"><div class="prl">Lunch</div><div class="prslots" id="lunch-r"></div></div>
+        <div class="prow"><div class="prl">Dinner</div><div class="prslots" id="dinner-r"></div></div>
+      </div>
+      <div class="psum">
+        <div><div class="psn" id="mc">5</div><div class="psl">Meals planned</div></div>
+        <div><div class="psn" id="cc">1,890</div><div class="psl">Avg. daily kcal</div></div>
+        <div><div class="psn" id="pc">142g</div><div class="psl">Avg. protein</div></div>
+        <button class="pcta" onclick="openModal()">Order This Plan ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-s">
+  <div class="ani" style="text-align:center;max-width:500px;margin:0 auto"><div class="stag" style="text-align:center">How It Works</div><h2 class="stitle" style="text-align:center">From <em>plan</em> to plate<br>in four steps</h2></div>
+  <div class="hiw-g">
+    <div class="hstep ani"><div class="hnum">01</div><div class="hico">🎯</div><div class="htitle">Choose Your Goal</div><div class="hdesc">Weight loss, muscle gain, gut health, or general wellness — we tailor your kit selection to match your needs.</div></div>
+    <div class="hstep ani" style="transition-delay:.1s"><div class="hnum">02</div><div class="hico">📋</div><div class="htitle">Build Your Week</div><div class="hdesc">Use the interactive planner to pick your lunches and dinners. Our AI ensures variety and nutritional balance.</div></div>
+    <div class="hstep ani" style="transition-delay:.2s"><div class="hnum">03</div><div class="hico">🌿</div><div class="htitle">We Source & Pack</div><div class="hdesc">Ingredients are farm-picked, portioned to the gram, packed in eco-friendly temperature-controlled boxes.</div></div>
+    <div class="hstep ani" style="transition-delay:.3s"><div class="hnum">04</div><div class="hico">🚴</div><div class="htitle">Delivered to You</div><div class="hdesc">Early morning delivery across Delhi NCR — before you wake up, your week's meals are at your door.</div></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="del-s" id="delivery">
+  <div class="del-lay">
+    <div class="ani">
+      <div class="dtag">Delivery Coverage</div>
+      <h2 class="dtitle">Delivering <em>freshness</em><br>across Delhi NCR</h2>
+      <p class="dsub">Early-morning slots available. Cold-chain logistics from our dark kitchen in Okhla, South Delhi.</p>
+      <div class="zones">
+        <div class="zrow"><div class="zdot live"></div><div class="zname">South Delhi (Hauz Khas, GK, Saket)</div><div class="ztime">6–8 AM</div><span class="zbadge live">Live</span></div>
+        <div class="zrow"><div class="zdot live"></div><div class="zname">Central Delhi (CP, Karol Bagh)</div><div class="ztime">7–9 AM</div><span class="zbadge live">Live</span></div>
+        <div class="zrow"><div class="zdot live"></div><div class="zname">Gurugram (DLF, Sohna Rd, Golf Course)</div><div class="ztime">7–10 AM</div><span class="zbadge live">Live</span></div>
+        <div class="zrow"><div class="zdot live"></div><div class="zname">Noida (Sectors 18, 44, 62)</div><div class="ztime">8–10 AM</div><span class="zbadge live">Live</span></div>
+        <div class="zrow"><div class="zdot"></div><div class="zname">Faridabad & Greater Noida</div><div class="ztime">Q3 2025</div><span class="zbadge soon">Coming Soon</span></div>
+        <div class="zrow"><div class="zdot"></div><div class="zname">Ghaziabad & Indirapuram</div><div class="ztime">Q4 2025</div><span class="zbadge soon">Coming Soon</span></div>
+      </div>
+    </div>
+    <div class="ani" style="transition-delay:.2s">
+      <div class="map-art">
+        <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <circle cx="200" cy="190" r="170" fill="none" stroke="rgba(201,168,76,.15)" stroke-width="1"/>
+          <circle cx="200" cy="190" r="120" fill="none" stroke="rgba(201,168,76,.2)" stroke-width="1"/>
+          <circle cx="200" cy="190" r="70" fill="none" stroke="rgba(201,168,76,.3)" stroke-width="1"/>
+          <ellipse cx="200" cy="200" rx="55" ry="50" fill="rgba(138,173,150,.2)"/>
+          <ellipse cx="148" cy="258" rx="42" ry="32" fill="rgba(90,217,122,.12)"/>
+          <ellipse cx="265" cy="250" rx="46" ry="35" fill="rgba(90,217,122,.1)"/>
+          <line x1="200" y1="30" x2="200" y2="360" stroke="rgba(245,240,232,.07)" stroke-width="1.5"/>
+          <line x1="30" y1="190" x2="370" y2="190" stroke="rgba(245,240,232,.07)" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="6" fill="#5ad97a"/><circle cx="200" cy="200" r="14" fill="rgba(90,217,122,.2)"/>
+          <text x="215" y="204" font-size="9" fill="rgba(245,240,232,.6)" font-family="sans-serif">South Delhi</text>
+          <circle cx="200" cy="148" r="5" fill="#5ad97a"/>
+          <text x="212" y="152" font-size="9" fill="rgba(245,240,232,.5)" font-family="sans-serif">Central Delhi</text>
+          <circle cx="148" cy="258" r="5" fill="#5ad97a"/>
+          <text x="102" y="275" font-size="9" fill="rgba(245,240,232,.5)" font-family="sans-serif">Gurugram</text>
+          <circle cx="265" cy="250" r="5" fill="#5ad97a"/>
+          <text x="273" y="253" font-size="9" fill="rgba(245,240,232,.5)" font-family="sans-serif">Noida</text>
+          <polygon points="200,186 203,196 213,196 205,202 208,212 200,206 192,212 195,202 187,196 197,196" fill="#c9a84c" opacity=".9"/>
+          <text x="162" y="228" font-size="8" fill="rgba(201,168,76,.7)" font-family="sans-serif">● Dark Kitchen — Okhla</text>
+        </svg>
+      </div>
+      <div class="dstats">
+        <div class="dstat"><div class="dsn">₹0</div><div class="dsl">Delivery always free</div></div>
+        <div class="dstat"><div class="dsn">4°C</div><div class="dsl">Cold-chain kept</div></div>
+        <div class="dstat"><div class="dsn">2×</div><div class="dsl">Weekly deliveries</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-s" id="plans">
+  <div class="ani" style="text-align:center;max-width:520px;margin:0 auto">
+    <div class="stag">Subscription Plans</div>
+    <h2 class="stitle">Choose your<br><em>NutriBox</em> plan</h2>
+    <p style="color:var(--mid);font-size:.88rem;line-height:1.7;margin-top:1rem">Pause or cancel anytime. No lock-in. First week always 20% off.</p>
+  </div>
+  <div class="plans-g">
+    <div class="plcard ani"><div class="plname">Starter</div><div class="pldesc">Perfect for trying us out</div><div class="plprice"><sup>₹</sup>1,499<sub>/week</sub></div><div class="plfeats"><div class="plfeat">5 meals per week</div><div class="plfeat">2 people per serving</div><div class="plfeat">Weekly menu selection</div><div class="plfeat">Free delivery both days</div></div><button class="plbtn plbtn-ol" onclick="openModal()">Get Started</button></div>
+    <div class="plcard feat ani" style="transition-delay:.1s"><span class="fbadge">Most Popular</span><div class="plname">Wellness</div><div class="pldesc">Full week of balanced meals</div><div class="plprice"><sup>₹</sup>2,799<sub>/week</sub></div><div class="plfeats"><div class="plfeat">10 meals (lunch + dinner)</div><div class="plfeat">2 people per serving</div><div class="plfeat">AI-powered weekly plan</div><div class="plfeat">Free delivery + priority slot</div><div class="plfeat">Monthly nutritionist consult</div></div><button class="plbtn plbtn-sol" onclick="openModal()">Start Wellness Plan</button></div>
+    <div class="plcard ani" style="transition-delay:.2s"><div class="plname">Family</div><div class="pldesc">Feed the whole family</div><div class="plprice"><sup>₹</sup>4,999<sub>/week</sub></div><div class="plfeats"><div class="plfeat">10 meals per week</div><div class="plfeat">4 people per serving</div><div class="plfeat">Kid-friendly options</div><div class="plfeat">Custom dietary filters</div><div class="plfeat">Bi-weekly dietitian review</div></div><button class="plbtn plbtn-ol" onclick="openModal()">Get Family Plan</button></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="tsti-s">
+  <div class="ani" style="max-width:400px"><div class="stag">From Our Customers</div><h2 class="stitle">What <em>Delhi</em><br>is saying</h2></div>
+  <div class="tsti-g">
+    <div class="tcard ani"><div class="stars">★★★★★</div><div class="tq">"I've tried every meal kit service in Delhi and NutriBox is the only one where I genuinely don't miss eating out. The Rawas tikka is unreal."</div><div class="tau"><div class="tav">PK</div><div><div class="tname">Priya Khanna</div><div class="tloc">Hauz Khas, New Delhi</div></div></div></div>
+    <div class="tcard ani" style="transition-delay:.1s"><div class="stars">★★★★★</div><div class="tq">"The weekly planner changed how I think about food. I lost 4 kg in 6 weeks without ever feeling like I was dieting. Delivered before my 7 AM run."</div><div class="tau"><div class="tav">AR</div><div><div class="tname">Arjun Rajput</div><div class="tloc">Sector 62, Noida</div></div></div></div>
+    <div class="tcard ani" style="transition-delay:.2s"><div class="stars">★★★★★</div><div class="tq">"My kids actually eat vegetables now. The family plan is incredibly good value — and the packaging is 100% compostable."</div><div class="tau"><div class="tav">SM</div><div><div class="tname">Sunita Mehta</div><div class="tloc">DLF Phase 2, Gurugram</div></div></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div><div class="nav-logo" style="color:var(--cream);font-size:1.8rem;display:block;margin-bottom:1rem">Nutri<span style="color:var(--terra)">Box</span></div><p style="font-size:.85rem;line-height:1.7;max-width:260px">Fresh, nutritionist-designed meal kits delivering health to every home across Delhi NCR.</p></div>
+    <div class="fc"><h4>Menu</h4><a href="#">This Week's Kits</a><a href="#">High Protein</a><a href="#">Vegan</a><a href="#">Indian Wellness</a><a href="#">Low-Carb</a></div>
+    <div class="fc"><h4>Company</h4><a href="#">About NutriBox</a><a href="#">Our Farms</a><a href="#">Nutritionists</a><a href="#">Sustainability</a><a href="#">Careers</a></div>
+    <div class="fc"><h4>Help</h4><a href="#">Delivery Zones</a><a href="#">FAQs</a><a href="#">Manage Subscription</a><a href="#">Contact Us</a><a href="https://wa.me/919999999999" target="_blank" style="color:#5ad97a">WhatsApp Us</a></div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 NutriBox Foods Pvt. Ltd. · Delhi NCR · FSSAI Lic: 10018011000011</span>
+    <div style="display:flex;gap:1.5rem"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refunds</a></div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="moverlay" id="omodal">
+  <div class="mbox">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div class="mtitle">Start Your NutriBox</div>
+    <p class="msub">Get your first box in Delhi NCR — 20% off your first week.</p>
+    <div class="fg2"><label>Full Name</label><input type="text" placeholder="Priya Sharma"></div>
+    <div class="fg2"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+    <div class="fg2"><label>Your Area</label><select><option>South Delhi (Hauz Khas, GK, Saket)</option><option>Central Delhi (CP, Karol Bagh)</option><option>Gurugram (DLF, Golf Course, Sohna Rd)</option><option>Noida (Sector 18, 44, 62)</option><option>Other NCR area</option></select></div>
+    <div class="fg2"><label>Plan</label><select><option>Wellness Plan — ₹2,799/week</option><option>Starter Plan — ₹1,499/week</option><option>Family Plan — ₹4,999/week</option></select></div>
+    <button class="btn-p" style="width:100%;padding:1rem;margin-top:.5rem" onclick="submitOrder(event)">Confirm & Get 20% Off →</button>
+    <div style="text-align:center;margin-top:1rem"><a href="https://wa.me/919999999999?text=Hi%20NutriBox!%20I%20want%20to%20order." target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;color:#25D366;font-size:.82rem;text-decoration:none;border:1px solid rgba(37,211,102,.3);padding:.5rem 1.2rem;border-radius:20px">Or order via WhatsApp</a></div>
+    <p style="text-align:center;margin-top:.8rem;font-size:.72rem;color:var(--mid)">No credit card required · Cancel anytime · Free delivery</p>
+  </div>
+</div>
+
+<script>
+// Scroll animations
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')}),{threshold:.1});
+document.querySelectorAll('.ani').forEach(el=>obs.observe(el));
+
+// Show more kits
+function toggleMore(){
+  const e=document.getElementById('extra-k'),b=document.getElementById('smb');
+  e.classList.toggle('open');
+  if(e.classList.contains('open')){b.textContent='Show Less ↑';e.querySelectorAll('.ani').forEach(el=>setTimeout(()=>el.classList.add('v'),60));}
+  else b.textContent='Show 6 More Kits ↓';
+}
+
+// Planner
+const PM=[
+  {i:'🥗',n:'Green Bowl'},{i:'🍛',n:'Turmeric Daal'},{i:'🐟',n:'Rawas Tikka'},
+  {i:'🥙',n:'Mung Wrap'},{i:'🫕',n:'Paneer Stew'},{i:'🍲',n:'Moringa Soup'},
+  {i:'🍚',n:'Rajma Bowl'},{i:'🥘',n:'Tand. Salad'},{i:'🫔',n:'Moong Chilla'},
+  {i:'🥣',n:'Quinoa Khichdi'},
+];
+const PRE={lunch:[0,2,4,null,1,null,5],dinner:[3,null,6,1,null,0,null]};
+function mkSlot(mx){
+  const s=document.createElement('div');
+  const fill=idx=>{const m=PM[idx];s.className='slot on';s.innerHTML=`<span class="si">${m.i}</span><span class="sn2">${m.n}</span><span class="sh">tap to remove</span>`};
+  const empty=()=>{s.className='slot';s.innerHTML=`<span style="font-size:1.3rem;opacity:.2">+</span><span>Add meal</span>`};
+  mx!==null?fill(mx):empty();
+  s.addEventListener('click',()=>{
+    if(s.classList.contains('on'))empty();
+    else fill(Math.floor(Math.random()*PM.length));
+    updSum();
+  });
+  return s;
+}
+function buildRow(id,key){const c=document.getElementById(id);PRE[key].forEach(m=>c.appendChild(mkSlot(m)));}
+function updSum(){
+  const n=document.querySelectorAll('.slot.on').length;
+  document.getElementById('mc').textContent=n;
+  document.getElementById('cc').textContent=(350+n*45).toLocaleString('en-IN');
+  document.getElementById('pc').textContent=(110+n*9)+'g';
+}
+buildRow('lunch-r','lunch');buildRow('dinner-r','dinner');updSum();
+
+// Kit add buttons
+document.querySelectorAll('.kadd').forEach(b=>{
+  b.addEventListener('click',e=>{e.stopPropagation();const o=b.textContent;b.textContent='✓ Added!';b.style.background='var(--moss)';setTimeout(()=>{b.textContent=o;b.style.background=''},1500)});
+});
+
+// Modal
+function openModal(){document.getElementById('omodal').classList.add('open')}
+function closeModal(){document.getElementById('omodal').classList.remove('open')}
+document.getElementById('omodal').addEventListener('click',e=>{if(e.target===document.getElementById('omodal'))closeModal()});
+function submitOrder(e){const b=e.target;b.textContent='✓ We\'ll call you within 2 hours!';b.style.background='var(--moss)';setTimeout(closeModal,2200)}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
+
+// ── AI MEAL ADVISOR ──
+let aiOpen=false,aiHist=[];
+const aiBox=document.getElementById('ai-msgs');
+
+function toggleAI(){
+  aiOpen=!aiOpen;
+  document.getElementById('ai-panel').classList.toggle('open',aiOpen);
+  document.getElementById('ai-fab').style.display=aiOpen?'none':'flex';
+  if(aiOpen)document.getElementById('ai-inp').focus();
+}
+
+function addMsg(txt,role){
+  const d=document.createElement('div');
+  d.className='amsg '+role;
+  d.textContent=txt;
+  aiBox.appendChild(d);
+  aiBox.scrollTop=aiBox.scrollHeight;
+}
+
+function showTyping(){
+  const d=document.createElement('div');
+  d.className='amsg typ';d.id='tdot';
+  d.innerHTML='<div class="td"></div><div class="td"></div><div class="td"></div>';
+  aiBox.appendChild(d);aiBox.scrollTop=aiBox.scrollHeight;
+}
+function rmTyping(){const t=document.getElementById('tdot');if(t)t.remove()}
+
+function askAI(txt){
+  document.getElementById('ai-sugg').style.display='none';
+  addMsg(txt,'usr');callClaude(txt);
+}
+function sendAI(){
+  const inp=document.getElementById('ai-inp'),txt=inp.value.trim();
+  if(!txt)return;inp.value='';
+  document.getElementById('ai-sugg').style.display='none';
+  addMsg(txt,'usr');callClaude(txt);
+}
+
+async function callClaude(msg){
+  aiHist.push({role:'user',content:msg});
+  showTyping();
+  const SYS=`You are a friendly AI meal advisor for NutriBox, a healthy meal kit delivery service in Delhi NCR, India.
+
+Our meal kits:
+- Power Green Bowl ₹349, 420kcal, 35g protein, vegan, gluten-free
+- Turmeric Daal Shakti ₹299, 510kcal, 28g protein, gut health
+- Baked Rawas Tikka ₹449, 380kcal, 42g protein, keto
+- Sprouted Mung Wrap ₹279, 290kcal, 18g protein, detox/vegan
+- Paneer Hariyali Stew ₹329, 460kcal, 32g protein, vegetarian
+- Moringa Soup & Ragi Crisps ₹319, 350kcal, 22g protein, immunity
+- Rajma Brown Rice Bowl ₹269, 490kcal, 24g protein, vegan
+- Tandoori Chicken Salad ₹399, 410kcal, 48g protein, keto
+- Moong Dal Chilla Box ₹249, 310kcal, 20g protein, breakfast
+- Quinoa Khichdi & Kadhi ₹289, 390kcal, 19g protein, sattvic
+- Palak Chicken & Millet Roti ₹379, 430kcal, 38g protein, high protein
+- Masala Oats & Egg Bowl ₹229, 260kcal, 14g protein, weight loss
+
+Plans: Starter ₹1499/week (5 meals), Wellness ₹2799/week (10 meals), Family ₹4999/week (4 servings).
+Delivery: South Delhi, Central Delhi, Gurugram, Noida. Always free.
+
+Give warm, personalised recommendations in 2-3 sentences max. Recommend specific kits by name. Be encouraging and use natural Indian expressions.`;
+
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,system:SYS,messages:aiHist})
+    });
+    const d=await r.json();
+    rmTyping();
+    const reply=d.content&&d.content[0]?d.content[0].text:"I'm having a brief connection issue. Please WhatsApp us directly for instant help!";
+    aiHist.push({role:'assistant',content:reply});
+    addMsg(reply,'bot');
+  }catch(err){
+    rmTyping();
+    addMsg("Sorry, having a brief issue. You can WhatsApp us directly for instant meal recommendations!","bot");
+  }
+}
+</script>
+</body>
+</html>
